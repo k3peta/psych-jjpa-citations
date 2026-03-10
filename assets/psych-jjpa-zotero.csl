@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="ja-JP">
+  <info>
+    <title>Shinrigaku Kenkyu (Psychological Research of Japan)</title>
+    <id>http://www.zotero.org/styles/shinrigaku-kenkyu</id>
+    <link href="http://www.zotero.org/styles/shinrigaku-kenkyu" rel="self"/>
+    <author>
+      <name>OpenAI Codex</name>
+    </author>
+    <category citation-format="author-date"/>
+    <category field="psychology"/>
+    <summary>Approximate Zotero CSL for 心理学研究 bibliography and author-date citation patterns.</summary>
+    <updated>2026-03-10T00:00:00+09:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+
+  <locale xml:lang="ja-JP">
+    <terms>
+      <term name="editor" form="short">編</term>
+      <term name="editor" form="verb-short">編</term>
+      <term name="and">・</term>
+      <term name="et-al">…</term>
+      <term name="in">In</term>
+      <term name="page-range-delimiter">-</term>
+    </terms>
+  </locale>
+
+  <macro name="author-bib">
+    <choose>
+      <if locale="ja">
+        <names variable="author" delimiter="・" et-al-min="21" et-al-use-first="19">
+          <name name-as-sort-order="all" sort-separator=" " delimiter="・"/>
+          <substitute>
+            <names variable="editor"/>
+            <text variable="title"/>
+          </substitute>
+        </names>
+      </if>
+      <else>
+        <names variable="author" delimiter=", " delimiter-precedes-last="always" et-al-min="21" et-al-use-first="19">
+          <name and="symbol" initialize-with=". " sort-separator=", " name-as-sort-order="all"/>
+          <substitute>
+            <names variable="editor"/>
+            <text variable="title"/>
+          </substitute>
+        </names>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="author-sort">
+    <names variable="author">
+      <name form="long" name-as-sort-order="all" sort-separator=" "/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="issued-year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="year-bib">
+    <choose>
+      <if locale="ja">
+        <group prefix="（" suffix="）">
+          <text macro="issued-year"/>
+          <text variable="year-suffix"/>
+        </group>
+      </if>
+      <else>
+        <group prefix="(" suffix=")">
+          <text macro="issued-year"/>
+          <text variable="year-suffix"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="title-bib">
+    <choose>
+      <if type="book thesis report webpage" match="any">
+        <text variable="title" font-style="italic"/>
+      </if>
+      <else>
+        <text variable="title"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="container-ja">
+    <choose>
+      <if type="article-journal">
+        <group delimiter="">
+          <text variable="container-title" prefix=""/>
+          <group delimiter="" prefix="，">
+            <text variable="volume"/>
+            <text variable="issue" prefix="(" suffix=")"/>
+          </group>
+          <text variable="page" prefix="，"/>
+        </group>
+      </if>
+      <else-if type="chapter paper-conference" match="any">
+        <group delimiter="">
+          <names variable="editor" prefix=" " suffix="（編）">
+            <name name-as-sort-order="all" sort-separator=" " delimiter="・"/>
+          </names>
+          <text variable="container-title" prefix=" "/>
+          <text variable="page" prefix="（pp. " suffix="）"/>
+          <text variable="publisher" prefix="．"/>
+        </group>
+      </else-if>
+      <else>
+        <text variable="publisher"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="container-en">
+    <choose>
+      <if type="article-journal">
+        <group delimiter=", ">
+          <text variable="container-title" font-style="italic"/>
+          <group delimiter="">
+            <text variable="volume" font-style="italic"/>
+            <text variable="issue" prefix="(" suffix=")"/>
+          </group>
+          <text variable="page"/>
+        </group>
+      </if>
+      <else-if type="chapter paper-conference" match="any">
+        <group delimiter="">
+          <text value="In "/>
+          <names variable="editor" delimiter=", " delimiter-precedes-last="always">
+            <name and="symbol" initialize-with=". " sort-separator=", " name-as-sort-order="all"/>
+          </names>
+          <text value=" (Ed.), "/>
+          <text variable="container-title" font-style="italic"/>
+          <text variable="page" prefix=" (pp. " suffix=")"/>
+          <text variable="publisher" prefix=". "/>
+        </group>
+      </else-if>
+      <else>
+        <text variable="publisher"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="locator-doi-url">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix=" https://doi.org/"/>
+      </if>
+      <else-if variable="URL">
+        <text variable="URL" prefix=" "/>
+      </else-if>
+    </choose>
+  </macro>
+
+  <macro name="citation-author">
+    <choose>
+      <if locale="ja">
+        <names variable="author" delimiter="・" et-al-min="3" et-al-use-first="1">
+          <name form="long" name-as-sort-order="all" sort-separator=" "/>
+          <et-al/>
+          <substitute>
+            <names variable="editor"/>
+            <text variable="title"/>
+          </substitute>
+        </names>
+      </if>
+      <else>
+        <names variable="author" et-al-min="3" et-al-use-first="1">
+          <name form="short" and="symbol"/>
+          <et-al term="et-al"/>
+          <substitute>
+            <names variable="editor"/>
+            <text variable="title"/>
+          </substitute>
+        </names>
+      </else>
+    </choose>
+  </macro>
+
+  <citation collapse="year">
+    <sort>
+      <key macro="author-sort"/>
+      <key macro="issued-year"/>
+    </sort>
+    <layout delimiter="; ">
+      <group delimiter=", ">
+        <text macro="citation-author"/>
+        <group>
+          <text macro="issued-year"/>
+          <text variable="year-suffix"/>
+        </group>
+      </group>
+    </layout>
+  </citation>
+
+  <bibliography hanging-indent="true" et-al-min="21" et-al-use-first="19" line-spacing="2" entry-spacing="0">
+    <sort>
+      <key macro="author-sort"/>
+      <key macro="issued-year"/>
+      <key variable="title"/>
+    </sort>
+    <layout>
+      <choose>
+        <if locale="ja">
+          <group delimiter="">
+            <text macro="author-bib"/>
+            <text macro="year-bib"/>
+            <text value="．"/>
+            <text macro="title-bib"/>
+            <text value="．"/>
+            <text macro="container-ja"/>
+            <text macro="locator-doi-url"/>
+          </group>
+        </if>
+        <else>
+          <group delimiter="">
+            <text macro="author-bib"/>
+            <text value=" "/>
+            <text macro="year-bib"/>
+            <text value=". "/>
+            <text variable="title"/>
+            <text value=". "/>
+            <text macro="container-en"/>
+            <text value="."/>
+            <text macro="locator-doi-url"/>
+          </group>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>

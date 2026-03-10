@@ -1,0 +1,11 @@
+language,entry_type,authors,authors_sort,year,title,container_title,volume,issue,pages,publisher,editors,editors_sort,place,doi,url
+en,book,"Garcia, Elena P.",garcia elena,2019,Foundations of Reflective Learning,,,,,North River Press,,,,,
+ja,article-journal,佐藤 真理,sato mari,2021,学習方略の自己調整に関する基礎的検討,教育心理学研究,69,2,145-156,,,,,10.1234/jser.69.145,
+en,webpage,"Wilson, Peter J.",wilson peter,2016,Research note archive,Open Methods Archive,,,,Open Methods Archive,,,,,https://example.org/archive
+ja,chapter,上田 智子,ueda tomoko,2017,批判的思考を促す授業デザイン,大学教育の新展開,,,88-102,北星堂,中村 恒一|森田 直子,nakamura koichi|morita naoko,,,
+en,article-journal,"Brown, Lisa M.",brown lisa,2018,Decision framing and peer feedback,Journal of Learning Sciences,27,3,201-220,,,,,10.5555/jls.27.201,
+ja,report,小山 直人,koyama naoto,2023,高等教育における学習支援の実態調査,,,,,東都教育研究所,,,,,https://example.jp/report2023
+en,article-journal,"Anderson, Mark T.|Lee, Hannah Q.","anderson mark|lee hannah",2020,Metacognitive prompts in collaborative settings,Instructional Inquiry,14,1,33-49,,,,,10.7777/ii.14.33,
+ja,article-journal,伊藤 健太|青木 彩,ito kenta|aoki aya,2020,協同学習場面における相互評価の効果,心理学研究,91,1,25-36,,,,,10.4992/jjpsy.91.25,
+en,thesis,"Clark, Nina R.",clark nina,2022,Attention shifts during online seminars,,,,,East Bay University,,,,,https://example.edu/thesis/clark2022
+ja,article-journal,佐藤 真理,sato mari,2021,学習方略指導が振り返り記述に与える影響,教育心理学研究,69,4,301-313,,,,,10.1234/jser.69.301,

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+reference_template_formatted.txt
+reference_template_formatted.docx
+docx_smoketest.docx

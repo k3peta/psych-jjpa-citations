@@ -1,0 +1,7 @@
+interface:
+  display_name: "心理学研究 Citation"
+  short_description: "心理学研究の引用文献整形とZotero用CSL作成"
+  default_prompt: "Use $psych-jjpa-citations to turn an unordered reference CSV into a correctly ordered 心理学研究 bibliography."
+
+policy:
+  allow_implicit_invocation: true
